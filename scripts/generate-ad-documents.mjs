@@ -21,11 +21,11 @@ if (unit && Date.now() >= ${Date.parse(ADSTERRA_SERVE_AFTER)} && location.hostna
   const script = document.createElement('script');
   script.src = 'https://bauval.org/22/' + unit.key;
   document.body.appendChild(script);
-}` : '// Serving disabled until the requested category exclusions are confirmed.';
+}` : '// Advertisement serving is disabled.';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Advertisement</title><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body><script>${script}</script></body></html>\n`;
 }
 if (process.argv[1]?.endsWith('generate-ad-documents.mjs')) {
   fs.mkdirSync('public/advertising', { recursive: true });
   fs.writeFileSync('public/advertising/display.html', buildAdDocument(ADSTERRA_ENABLED, ADSTERRA_CATEGORY_CONFIRMATION));
-  console.log(`Adsterra frame: ${ADSTERRA_ENABLED && ADSTERRA_CATEGORY_CONFIRMATION ? 'enabled after category confirmation' : 'disabled; category confirmation pending'}.`);
+  console.log(`Adsterra frame: ${ADSTERRA_ENABLED && ADSTERRA_CATEGORY_CONFIRMATION ? 'enabled after category confirmation' : 'disabled'}.`);
 }

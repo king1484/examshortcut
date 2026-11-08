@@ -1,5 +1,7 @@
 # Display advertising
 
+Display ads were paused sitewide on 8 November 2026 through `ADSTERRA_ENABLED`. The placements described below apply when serving is enabled.
+
 Adsterra's existing ExamShortcut website entry is 6130612. On 6 November 2026 the existing 320×50 (31792398), 728×90 (31792399) and 300×250 (31786624) banner units were reactivated. Their issued snippets were checked in the publisher dashboard; no new account or payout configuration was created.
 
 Tina in Adsterra support confirmed the requested adult/erotic/dating, gambling/betting/casino, sound and deceptive download/alert category exclusions at approximately 12:42 UTC on 6 November. Support advised allowing 15 minutes for propagation. Both the application and isolated ad document reject requests before 12:57:50 UTC. These are vendor category filters, not an independent guarantee about every future creative; report inappropriate creatives to Adsterra with the affected unit and evidence.

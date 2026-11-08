@@ -1,7 +1,7 @@
 // Issued ExamShortcut display units. No popunder, Smartlink, Social Bar or auto-refresh.
 // Tina in Adsterra support confirmed the requested exclusions on 6 November.
 // Honour the vendor's 15-minute propagation period before requesting any creative.
-export const ADSTERRA_ENABLED = true;
+export const ADSTERRA_ENABLED = false;
 export const ADSTERRA_CATEGORY_CONFIRMATION: string | null = '2026-11-06T12:42:50Z';
 export const ADSTERRA_SERVE_AFTER = '2026-11-06T12:57:50Z';
 export const ADSTERRA_FRAME_ORIGIN = 'https://examshortcut.pages.dev';

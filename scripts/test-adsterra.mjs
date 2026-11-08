@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
-import { isAdsterraReadingPage, canPlaceAdsterra, chooseAdsterraUnit, canServeAdsterra, ADSTERRA_SERVE_AFTER } from '../src/lib/adsterra.ts';
+import { isAdsterraReadingPage, canPlaceAdsterra, chooseAdsterraUnit, canServeAdsterra, ADSTERRA_ENABLED, ADSTERRA_SERVE_AFTER } from '../src/lib/adsterra.ts';
 import { buildAdDocument } from './generate-ad-documents.mjs';
 
 test('global reading placements exclude interactive tests, quizzes, forms, accounts and tools', () => {
@@ -54,8 +54,8 @@ test('the isolated document accepts only known units, official parents and the f
 test('requests wait for the vendor category-block propagation period', () => {
   const deadline = Date.parse(ADSTERRA_SERVE_AFTER);
   assert.equal(canServeAdsterra('examshortcut.in', deadline - 1), false);
-  assert.equal(canServeAdsterra('examshortcut.in', deadline), true);
-  assert.equal(canServeAdsterra('www.examshortcut.in', deadline), true);
+  assert.equal(canServeAdsterra('examshortcut.in', deadline), ADSTERRA_ENABLED);
+  assert.equal(canServeAdsterra('www.examshortcut.in', deadline), ADSTERRA_ENABLED);
   assert.equal(canServeAdsterra('examshortcut.in.evil.example', deadline), false);
   const requests = [];
   const script = buildAdDocument(true, 'confirmed').match(/<script>([\s\S]*?)<\/script>/)[1];

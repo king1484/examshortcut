@@ -10,6 +10,7 @@ const AdReadiness = createContext(false);
 export function AdsterraProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   useEffect(() => {
+    if (!ADSTERRA_ENABLED) return;
     const delay = process.env.NODE_ENV === 'development' ? 0 : Math.max(0, Date.parse(ADSTERRA_SERVE_AFTER) - Date.now());
     const timer = window.setTimeout(() => setReady(true), delay);
     return () => window.clearTimeout(timer);
@@ -25,10 +26,9 @@ export function AdsterraPageEnd() {
 
 export function AdsterraBanner({ position = 'reading', context = 'reading' }: { position?: 'reading' | 'article'; context?: AdsterraContext }) {
   const pathname = usePathname() || '';
-  const enabled = ADSTERRA_ENABLED && Boolean(ADSTERRA_CATEGORY_CONFIRMATION);
   // Development preview reserves real sizes but never requests an advertisement.
   const preview = process.env.NODE_ENV === 'development';
-  if ((!enabled && !preview) || !canPlaceAdsterra(pathname, context)) return null;
+  if (!ADSTERRA_ENABLED || (!ADSTERRA_CATEGORY_CONFIRMATION && !preview) || !canPlaceAdsterra(pathname, context)) return null;
   return <BannerSlot key={`${pathname}:${position}`} position={position} preview={preview} />;
 }
 
