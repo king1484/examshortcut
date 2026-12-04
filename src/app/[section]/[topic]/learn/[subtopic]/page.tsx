@@ -145,7 +145,7 @@ export default async function SubtopicPage({ params }: { params: Promise<{ secti
 
       {patterns.length > 0 && (
         <section id="types" className="lesson-sec">
-          <SectionHead n={num('types')} title="Question types you will see" sub="Each type: how to recognise it, the method step by step, and one question to try." />
+          <SectionHead n={num('types')} title="Question types you will see" sub={`${patterns.length} ${patterns.length === 1 ? 'type' : 'types'} in ${s.title}: ${patterns.slice(0, 3).map((p) => p.name).join('; ')}${patterns.length > 3 ? '; and more' : ''}. Each has a way to spot it, the method, and one worked question.`} />
           <div className="space-y-4 mt-4">
             {patterns.map((p, k) => {
               const legacy = splitLogic(p.logic);
@@ -229,7 +229,7 @@ export default async function SubtopicPage({ params }: { params: Promise<{ secti
 
       {questions.length > 0 && (
         <section id="practice" className="lesson-sec">
-          <SectionHead n={num('practice')} title={`Practice: ${questions.length} questions`} sub="Sets of 10, mixed across the question types above. Every answer has a step-by-step explanation." />
+          <SectionHead n={num('practice')} title={`Practice: ${questions.length} questions`} sub={`${questions.length} questions on ${s.title}${Object.keys(byPattern).length ? `, drawn from ${Object.keys(byPattern).length} of the types above` : ''}, in sets of 10. Each answer has a step-by-step explanation.`} />
           <div className="mt-4"><PracticeSets questions={questions} storageKey={`${t.sectionId}/${t.id}/${s.id}`} href={`${learnBase}/${s.id}/`} section={t.sectionId} title={`${meta.short} · ${t.title} · ${s.title}`} /></div>
         </section>
       )}
