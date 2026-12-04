@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: `${page.info.name} normalisation calculator: estimate your normalised marks`,
     description: `How ${page.info.name} normalisation works and a free estimator for your normalised marks across shifts. Clearly an estimate, not the official score.`,
     alternates: { canonical: `/exams/${id}/normalisation-calculator/` },
+    robots: { index: false, follow: true },
   };
 }
 

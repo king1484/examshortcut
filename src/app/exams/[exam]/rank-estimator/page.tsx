@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: `${page.info.name} rank estimator: percentile and rank from your marks`,
     description: `A planning estimate of your ${page.info.name} percentile and rank, built from applicants, vacancies and past cut-offs. Every assumption is shown and editable.`,
     alternates: { canonical: `/exams/${id}/rank-estimator/` },
+    robots: { index: false, follow: true },
   };
 }
 

@@ -3,6 +3,7 @@
    that generated the page; the build date is only a last-resort fallback. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const ROOT = process.cwd();
 const OUT = path.resolve(process.env.SITEMAP_OUT ?? path.join(ROOT, 'out'));
@@ -28,7 +29,24 @@ const isoDate = (value) => {
   if (!/^\d{4}-\d{2}-\d{2}(?:[T ].*)?$/.test(v)) return undefined;
   return Number.isNaN(Date.parse(v)) ? undefined : v;
 };
+/** Last commit date per tracked file. Fresh checkouts give every file today's mtime,
+    so mtime is only used outside a full git history. */
+const gitDates = (() => {
+  const dates = new Map();
+  const git = (...args) => execFileSync('git', ['-c', 'core.quotePath=false', ...args], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
+  try {
+    if (git('rev-parse', '--is-shallow-repository').trim() === 'true') return dates;
+    let day;
+    for (const line of git('log', '--format=@%cs', '--name-only', '--relative').split('\n')) {
+      if (line.startsWith('@')) day = line.slice(1);
+      else if (line && !dates.has(line)) dates.set(line, day);
+    }
+  } catch { /* not a git checkout */ }
+  return dates;
+})();
 const fileDate = (file) => {
+  const committed = gitDates.get(path.relative(ROOT, file).replaceAll('\\', '/'));
+  if (committed) return committed;
   try { return fs.statSync(file).mtime.toISOString().slice(0, 10); } catch { return undefined; }
 };
 const newest = (dates) => dates.filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1);

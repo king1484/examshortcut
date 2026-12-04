@@ -79,13 +79,16 @@ export default function PrivacyPage() {
             control or delete cookies through your browser settings. See{' '}
             <a className="underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses data when you use our site</a>.
           </p>
-          <p className="mt-1">
-            {ADSTERRA_ENABLED ? 'Adsterra serves limited display banners.' : 'Display ads are currently paused across ExamShortcut.'} Adsterra support confirmed our requested adult/erotic/dating and gambling/betting/casino exclusions on 6 November 2026, together with the requested sound and deceptive download/alert exclusions.
-            When enabled, Adsterra and its advertising partners may receive your IP address, browser/device information and referring site, and may use cookies or similar technologies for ad delivery and measurement.
-            See <a className="underline" href="https://adsterra.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Adsterra&apos;s privacy policy</a>.
-            When active, placements are labelled and appear at content breaks, outside answer and calculator controls.
-            If your browser saved a notification permission from an earlier third-party script, you can revoke that permission in your browser&apos;s site settings.
-          </p>
+          {ADSTERRA_ENABLED ? (
+            <p className="mt-1">
+              Adsterra serves limited, labelled display banners at content breaks. Adsterra and its advertising partners may receive your IP address,
+              browser/device information and referring site, and may use cookies or similar technologies. See{' '}
+              <a className="underline" href="https://adsterra.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Adsterra&apos;s privacy policy</a>.
+            </p>
+          ) : (
+            <p className="mt-1">Display ads are currently paused across ExamShortcut.</p>
+          )}
+          <p className="mt-1">If your browser saved a notification permission from an earlier third-party script, you can revoke it in your browser&apos;s site settings.</p>
         </div>
 
         <div>
@@ -95,7 +98,7 @@ export default function PrivacyPage() {
             <li><b>Google Firebase</b> handles optional sign-in and account progress sync.</li>
             <li><b>Google Analytics 4</b> measures visits in aggregate.</li>
             <li><b>Google AdSense</b> is the display-advertising provider applied for; ads are not served until the application is approved.</li>
-            <li><b>Adsterra</b> provides display banners when advertising is enabled. Advertising code runs in a separate frame, outside the application document.</li>
+            {ADSTERRA_ENABLED && <li><b>Adsterra</b> provides display banners. Advertising code runs in a separate frame, outside the application document.</li>}
           </ul>
           <p className="mt-1">These providers process data under their own privacy terms. We do not sell account data or give advertisers access to your saved progress or private feedback.</p>
         </div>

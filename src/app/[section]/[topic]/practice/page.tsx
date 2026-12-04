@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ section: 
   return {
     title: { absolute: cap(`${t.title} — practice & timed test (${t.practice?.length ?? 0} Q)`, 60) },
     description: cap(`Practice ${t.title} questions: untimed mode with instant explanations, or exam-mode with a per-question time budget, scoring and weakness analysis.`, 160),
-    robots: !t.practice?.length ? { index: false, follow: true } : undefined,
+    robots: { index: false, follow: true },
   };
 }
 

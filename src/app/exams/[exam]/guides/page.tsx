@@ -12,7 +12,7 @@ type Params = Promise<{ exam: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { exam } = await params;
   const name = getExamInfo(exam)?.name;
-  return { title: `${name} preparation and next-stage guides`, description: `Practical ${name} guides with original worked checks, revision decisions, official references and a checklist to save on your browser.`, alternates: { canonical: `/exams/${exam}/guides/` } };
+  return { title: `${name} preparation and next-stage guides`, description: `Practical ${name} guides with original worked checks, revision decisions, official references and a checklist to save on your browser.`, alternates: { canonical: `/exams/${exam}/guides/` }, robots: { index: false, follow: true } };
 }
 export default async function GuidesIndex({ params }: { params: Params }) {
   const { exam } = await params;

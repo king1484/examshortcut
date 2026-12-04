@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ section: 
   const t = getTopic(section as never, topic);
   if (!t) return {};
   return {
+    robots: { index: false, follow: true },
     title: { absolute: cap(`${t.title}: lessons and worked question types`, 60) },
     description: cap(`Learn ${t.title} subtopic by subtopic: detailed notes, every question type with formulas and logic, shortcut tricks and practice sets.`, 160),
   };

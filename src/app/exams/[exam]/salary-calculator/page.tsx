@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: `${page.info.name} salary calculator: in-hand pay by post`,
     description: `Estimate monthly in-hand salary for ${page.info.name} posts from pay level or basic pay, DA, HRA by city class and deductions. Free, runs in your browser.`,
     alternates: { canonical: `/exams/${id}/salary-calculator/` },
+    robots: { index: false, follow: true },
   };
 }
 

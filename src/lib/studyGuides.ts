@@ -392,6 +392,347 @@ Keep repeated errors in the next review group. Move a repaired error to a longer
     checklist: ['Record the first failed step.', 'Review correct guesses too.', 'Choose a repair that matches the error.', 'Retry with the solution hidden.', 'Use question evidence to decide the next topic.'],
     related: ['revision-without-forgetting', 'maths-from-basics-for-competitive-exams', 'english-for-competitive-exams-beginners'],
   },
+  {
+    slug: 'negative-marking-when-to-guess',
+    title: 'Negative marking: when is a guess worth it?',
+    description: 'Work out the expected value of a guess under negative marking, see how eliminating options changes it, and set an attempt rule from your own mock data.',
+    audience: 'Mock test takers', published: '2026-12-04',
+    intro: 'Advice such as “never guess” or “attempt everything” skips the arithmetic. The right choice depends on the marks for a correct answer, the penalty and how many options you can honestly rule out. The numbers below use +2 for correct, −0.5 for wrong and four options. Check your own exam notice and replace them if they differ.',
+    sections: [
+      { id: 'expected', title: 'Calculate what one guess is worth on average', body: `With four options and no information, you are right with probability 1/4 and wrong with probability 3/4. The average result of one guess is
+
+$$\\tfrac14 (2) + \\tfrac34 (-0.5) = 0.125$$
+
+That is slightly positive, but small. Over 8 blind guesses the average gain is only 1 mark, and a single paper can easily fall below the average. If all 8 are wrong you lose 4 marks.
+
+The break-even probability is where gain and loss cancel: $2p = 0.5(1-p)$, so $p = 0.2$. Any guess you expect to get right more than one time in five gains marks on average.` },
+      { id: 'elimination', title: 'See how elimination changes the value', body: `| Options still possible | Chance if truly equal | Average marks per guess |
+|---|---|---|
+| 4 | 25% | 0.125 |
+| 3 | 33.3% | 0.333 |
+| 2 | 50% | 0.75 |
+
+Check the two-option row: $0.5 × 2 - 0.5 × 0.5 = 0.75$.
+
+The table assumes you eliminated correctly. If you often remove the right answer, your real probability is lower than the table says. “This option looks unfamiliar” is not a reason to eliminate it. A wrong unit, an impossible sign or a value outside a clear bound is.` },
+      { id: 'other-schemes', title: 'Repeat the calculation for a different scheme', body: `Suppose a paper gives +1 for correct and deducts one third of a mark. With four options:
+
+$$\\tfrac14 (1) + \\tfrac34 \\left(-\\tfrac13\\right) = 0$$
+
+A blind guess then gains nothing on average, while still adding risk. Ruling out one option raises the value to $\\tfrac13 - \\tfrac23 × \\tfrac13 = \\tfrac19$.
+
+The general break-even probability is $p = w ÷ (c + w)$, where $c$ is the mark for a correct answer and $w$ is the size of the penalty. Work it out once before the exam. Sectional cut-offs and normalisation are separate matters that this formula does not cover.` },
+      { id: 'data', title: 'Replace the theory with your own record', body: `In your next three mocks, tag every answer as **sure**, **two-option** or **hunch**. Afterwards count how many in each tag were correct.
+
+Example record: 20 two-option guesses with 11 correct gives $11 × 2 - 9 × 0.5 = 17.5$ marks. Another student records 20 hunches with 3 correct: $3 × 2 - 17 × 0.5 = -2.5$ marks. The second student should stop answering hunches until the hit rate improves.
+
+Twenty questions is still a small sample, so keep recording. Add repeated mistakes to your [error notebook](/study-guides/error-notebook-for-exam-preparation/) and practise the weak topic from [Learn](/learn/).` },
+    ],
+    checklist: ['Read the marking scheme in your notice.', 'Calculate the break-even probability.', 'Eliminate only for a reason you can state.', 'Tag guesses in mocks and count the results.', 'Leave enough time for questions you can solve.'],
+    related: ['error-notebook-for-exam-preparation', 'revision-without-forgetting'],
+  },
+  {
+    slug: 'time-and-work-lcm-method',
+    title: 'Time and work: solve with units of work instead of fractions',
+    description: 'Use the LCM method for combined work, alternate days, leaving workers and pipes, with original worked questions and answers.',
+    audience: 'Arithmetic learners', published: '2026-12-04',
+    intro: 'Time and work questions become easier when the job is a countable number of units. Choose a total divisible by each given time, find each daily rate, and then add or subtract rates. All questions here are original practice exercises.',
+    sections: [
+      { id: 'combined', title: 'Turn days into daily units', body: `A can finish a job in 12 days and B in 18 days. Take the total work as the LCM of 12 and 18, which is 36 units.
+
+A does $36 ÷ 12 = 3$ units a day. B does $36 ÷ 18 = 2$ units a day. Together they do 5 units, so the job takes $36 ÷ 5 = 7.2$ days.
+
+Check the size of the answer: two workers together must be faster than the faster one alone, so it must be less than 12 days. The total need not be the LCM. Any common multiple gives the same time.` },
+      { id: 'leaves', title: 'Handle a worker who leaves', body: `Using the same A and B, they start together and B leaves after 4 days. How many more days does A need?
+
+In 4 days they complete $4 × 5 = 20$ units. The remaining work is $36 - 20 = 16$ units. A needs $16 ÷ 3 = 5\\tfrac13$ days.
+
+Another form says B leaves 3 days **before completion**. Then A works alone for the last 3 days and does 9 units. The other 27 units were done together in $27 ÷ 5 = 5.4$ days, so the total is 8.4 days. “After 4 days” and “3 days before completion” fix different ends of the timeline.` },
+      { id: 'alternate', title: 'Count alternate days as cycles', body: `A and B work on alternate days, with A starting. One two-day cycle completes $3 + 2 = 5$ units.
+
+Seven full cycles take 14 days and complete 35 units. One unit remains. Day 15 belongs to A, who works 3 units a day, so only one third of the day is needed. The answer is $14\\tfrac13$ days.
+
+If B starts, the seven cycles still finish 35 units, but day 15 belongs to B. B needs half a day for the last unit, giving 14.5 days. Never divide the total by the average rate without checking who works in the final part.` },
+      { id: 'pipes', title: 'Treat an outlet as a negative rate', body: `Pipe P fills a tank in 10 hours and pipe Q empties it in 15 hours. Take capacity as 30 units. P adds 3 units an hour and Q removes 2. With both open from empty, the net rate is 1 unit an hour, so filling takes 30 hours.
+
+**Try these:** (1) C takes 20 days and D takes 30 days. Time together? (2) They work together for 6 days. What fraction remains?
+
+**Answers:** Take 60 units; the rates are 3 and 2. (1) $60 ÷ 5 = 12$ days. (2) In 6 days they do 30 units, so one half remains. Continue with [time and work lessons](/quant/time-work/).` },
+    ],
+    checklist: ['Choose a total divisible by every given time.', 'Write each rate with its sign.', 'Mark who works in each part of the timeline.', 'Check the last incomplete cycle separately.', 'Confirm that the answer has a sensible size.'],
+    related: ['percentages-base-value-and-successive-change', 'maths-from-basics-for-competitive-exams'],
+  },
+  {
+    slug: 'average-speed-and-relative-speed',
+    title: 'Speed questions: average speed and relative speed without traps',
+    description: 'Why average speed is not the simple mean, how relative speed works for trains and boats, with original worked examples and a self-check.',
+    audience: 'Arithmetic learners', published: '2026-12-04',
+    intro: 'Most speed errors come from using a formula outside its condition. Write distance, speed and time for each part of a journey, and say what is being measured from where. The examples are original study exercises.',
+    sections: [
+      { id: 'average', title: 'Divide total distance by total time', body: `A rider goes 120 km at 40 km/h and returns at 60 km/h. The times are 3 hours and 2 hours. Average speed is $240 ÷ 5 = 48$ km/h, not 50.
+
+The slower leg lasts longer, so it carries more weight. For **equal distances** at speeds $a$ and $b$, the average is $2ab ÷ (a+b)$.
+
+If the rider instead spends **equal time** at 40 and 60 km/h, say one hour each, the distance is 100 km in 2 hours, and the average is 50 km/h. Read which quantity is equal before choosing.` },
+      { id: 'units', title: 'Convert units once, at the start', body: `One kilometre per hour is 1000 metres in 3600 seconds. So multiply km/h by $\\tfrac{5}{18}$ to get m/s, and multiply m/s by $\\tfrac{18}{5}$ to go back.
+
+72 km/h is 20 m/s. 15 m/s is 54 km/h. A 200 m train at 72 km/h passes a pole in $200 ÷ 20 = 10$ seconds.
+
+To cross a 300 m platform, the front of the train must travel the platform length plus its own length, $500$ m, taking 25 seconds.` },
+      { id: 'relative', title: 'Add or subtract according to direction', body: `Two trains of length 150 m and 100 m run at 54 km/h and 36 km/h, which are 15 m/s and 10 m/s.
+
+**Opposite directions:** the gap closes at $15 + 10 = 25$ m/s. The distance to clear is $150 + 100 = 250$ m, so they take 10 seconds.
+
+**Same direction:** the faster train gains at $15 - 10 = 5$ m/s. The same 250 m now takes 50 seconds.
+
+For a man sitting in one train who watches the other pass, only the length of the **other** train counts.` },
+      { id: 'boats', title: 'Apply the same idea to a stream', body: `A boat covers 36 km downstream in 2 hours and 24 km upstream in 2 hours. Downstream speed is 18 km/h and upstream speed is 12 km/h.
+
+Speed in still water is $(18+12) ÷ 2 = 15$ km/h. Stream speed is $(18-12) ÷ 2 = 3$ km/h.
+
+**Try these:** (1) Equal distances at 30 and 45 km/h: average speed? (2) A 180 m train at 90 km/h passes a pole in how many seconds?
+
+**Answers:** (1) $2 × 30 × 45 ÷ 75 = 36$ km/h. (2) 90 km/h is 25 m/s, so $180 ÷ 25 = 7.2$ seconds. Continue with [time, speed and distance](/quant/time-speed-distance/).` },
+    ],
+    checklist: ['Check whether distance or time is equal.', 'Convert units before calculating.', 'Add train lengths when one train clears another.', 'Add speeds in opposite directions only.', 'Keep still-water and stream speeds separate.'],
+    related: ['time-and-work-lcm-method', 'percentages-base-value-and-successive-change'],
+  },
+  {
+    slug: 'mixtures-and-alligation-explained',
+    title: 'Mixtures and alligation: understand the weighted average first',
+    description: 'See why the alligation cross works, when it applies, and how to handle repeated replacement, with original worked questions.',
+    audience: 'Arithmetic learners', published: '2026-12-04',
+    intro: 'Alligation is a compact way to write a weighted average. Knowing where it comes from tells you when it is safe to use. The prices and quantities below are invented for practice.',
+    sections: [
+      { id: 'why', title: 'Balance the amounts above and below the mean', body: `Rice at ₹40 a kg is mixed with rice at ₹55 a kg to give a cost of ₹46 a kg. Let the quantities be $x$ and $y$.
+
+Each kg of the cheaper rice is ₹6 below the mean. Each kg of the dearer rice is ₹9 above it. The totals must balance: $6x = 9y$, so $x:y = 3:2$.
+
+That is the cross: cheaper quantity to dearer quantity equals $(55-46):(46-40)$. Check with 3 kg and 2 kg: $(120 + 110) ÷ 5 = 46$.` },
+      { id: 'when', title: 'Use it only on quantities that average by weight', body: `The method works for cost per kg, concentration by volume or mass, and average marks of two groups weighted by group size.
+
+For speeds, the weights are **times**, not distances. Alligation on equal distances gives the wrong ratio. See [average speed](/study-guides/average-speed-and-relative-speed/).
+
+When a mixture is sold at a profit, first find its cost price. If the mixture sells at ₹55.20 for a 20% profit, the cost is $55.20 ÷ 1.20 = 46$. Then apply the cross to cost prices.` },
+      { id: 'water', title: 'Track the quantity that does not change', body: `A 60 L solution is 70% milk. How much water makes it 60% milk?
+
+Water is added, so milk stays fixed at 42 L. For 42 L to be 60% of the total, the total is $42 ÷ 0.60 = 70$ L. Add 10 L of water.
+
+Treating water as 0% milk gives the same result by alligation: old solution to water is $(60-0):(70-60) = 6:1$, and 60 L to 10 L matches.` },
+      { id: 'replacement', title: 'Handle repeated replacement as multiplication', body: `A vessel has 50 L of pure milk. 10 L is removed and replaced with water, and this is done twice.
+
+Each operation keeps $1 - \\tfrac{10}{50} = \\tfrac45$ of the milk present. After two operations the milk is $50 × (\\tfrac45)^2 = 32$ L, leaving 18 L of water. It is not $50 - 20 = 30$, because the second removal takes some water too.
+
+**Try this:** In what ratio should 20% and 50% solutions be mixed to get 30%? **Answer:** $(50-30):(30-20) = 2:1$. Continue with [mixture and alligation](/quant/mixture-alligation/).` },
+    ],
+    checklist: ['Name the quantity being averaged and its weight.', 'Convert selling price to cost price first.', 'Fix the ingredient that is not added or removed.', 'Multiply the retained fraction for replacement.', 'Substitute the ratio back to check the mean.'],
+    related: ['average-speed-and-relative-speed', 'percentages-base-value-and-successive-change'],
+  },
+  {
+    slug: 'data-interpretation-estimation',
+    title: 'Data interpretation: estimate first, calculate only as far as needed',
+    description: 'Read a table, compare ratios, estimate percentage growth and avoid unit traps using one original data set with worked answers.',
+    audience: 'DI and quantitative aptitude learners', published: '2026-12-04',
+    intro: 'Data interpretation rewards reading before calculating. Check the units, see how far apart the options are, and choose the precision that separates them. The table below is invented for this lesson.',
+    sections: [
+      { id: 'read', title: 'Read headings, units and totals', body: `**Applications and selections (invented data)**
+
+| Centre | Applications | Selected |
+|---|---|---|
+| North | 4,800 | 312 |
+| South | 6,500 | 390 |
+| East | 3,600 | 270 |
+| West | 5,200 | 364 |
+
+Total applications are 20,100 and total selected are 1,336. Before any question, notice that the largest number of selections need not mean the highest selection rate.` },
+      { id: 'compare', title: 'Compare rates using easy benchmarks', body: `Start with 1% of each application count, then see how many times it fits into the selections.
+
+- North: $312 ÷ 48 = 6.5\\%$
+- South: $390 ÷ 65 = 6\\%$
+- East: $270 ÷ 36 = 7.5\\%$
+- West: $364 ÷ 52 = 7\\%$
+
+East has the highest rate although South selects the most people.
+
+The overall rate is $1336 ÷ 20100$, about 6.65%. It is not the simple average of the four rates, which is 6.75%, because centres differ in size.` },
+      { id: 'estimate', title: 'Choose precision from the options', body: `Question: South applications are what percentage more than East applications?
+
+The difference is 2,900 and the base is East, 3,600. $29 ÷ 36$ is a little above 0.80, about 80.6%. If options are 45%, 60%, 80% and 95%, estimation settles it. If they are 80.1%, 80.6% and 81.1%, divide fully.
+
+The reverse question, how much **less** East is than South, uses base 6,500: $2900 ÷ 6500 ≈ 44.6\\%$.` },
+      { id: 'check', title: 'Run a check before moving on', body: `**Try these:** (1) What is the ratio of North to West selections? (2) If West applications rise 25% and its selection rate stays 7%, how many are selected?
+
+**Answers:** (1) $312:364 = 6:7$, after dividing both by 52. (2) Selections rise by the same 25%: $364 × 1.25 = 455$.
+
+For a chart in thousands or lakhs, write the unit beside your result. For more sets, use [data interpretation practice](/quant/data-interpretation/) and revise percentage bases in [this guide](/study-guides/percentages-base-value-and-successive-change/).` },
+    ],
+    checklist: ['Read units and headings first.', 'Name the base of every percentage.', 'Do not average rates from groups of different size.', 'Match precision to the gap between options.', 'Check that the answer has the right direction.'],
+    related: ['percentages-base-value-and-successive-change', 'negative-marking-when-to-guess'],
+  },
+  {
+    slug: 'blood-relations-family-tree-method',
+    title: 'Blood relations: build the family tree before you answer',
+    description: 'Solve blood-relation questions by turning each statement into a small family tree, with worked examples, common traps and practice questions.',
+    audience: 'Reasoning learners for SSC, railway and banking exams', published: '2026-12-04',
+    intro: 'Blood-relation questions look like word puzzles, but they are bookkeeping. Each sentence adds one link to a family tree. Draw the link, then read the answer off the tree. Guessing from the sentence alone is how marks are lost.',
+    sections: [
+      { id: 'symbols', title: 'Use four symbols and one rule', body: `Write each person as a letter with a sign: **M** for male, **F** for female, and **?** when the sentence does not tell you.
+
+- A vertical line goes from parent to child.
+- A horizontal line joins brothers and sisters.
+- An equals sign joins a married couple.
+- Put one generation on one row, so you can see "grandfather" or "nephew" at a glance.
+
+The rule is to use only what the sentence says. If a sentence says "B is the child of A", do not decide that B is a son. Mark B as **?** and move on. Exam convention treats the other parent of a person's child as the spouse, with no remarriage or step-relations.` },
+      { id: 'phrases', title: 'Translate the tricky phrases first', body: `Most errors come from three kinds of phrases.
+
+- **"Only daughter of my mother"** is a sister if the speaker is a man. The mother has one daughter, and the speaker is not her.
+- **"Father's only son"** is the speaker's brother if the speaker is a woman. If the speaker is a man, it is the speaker.
+- **"Mother's brother"** is a maternal uncle. **"Father's sister"** is a paternal aunt. The side of the family matters when the question asks for it.
+
+Resolve the phrase into a plain relation on paper before you attach it to anyone else.` },
+      { id: 'examples', title: 'Worked examples', body: `**Example 1.** Ravi, a man, points to another man and says, "His mother is the only daughter of my mother." How is the man related to Ravi?
+
+The only daughter of Ravi's mother is Ravi's sister. She is the man's mother, so the man is her son. He is Ravi's **nephew**.
+
+**Example 2.** A is B's brother. C is B's father. D is C's mother. How is A related to D?
+
+C is the father of both A and B, since A is B's brother. D is C's mother, so D is the mother of A's father. A is D's **grandson**, and D is A's paternal grandmother.
+
+**Example 3.** P is the father of Q. Q is the sister of R. R is the son of S. How is S related to P?
+
+Q and R are siblings, so R is also P's child. R is the son of S, so S is the other parent of R. By exam convention S is P's **wife**.` },
+      { id: 'practice', title: 'Run a check before moving on', body: `**Try these:**
+1. A is the mother of B. B is the brother of C. C's father is D. How is D related to A?
+2. Meera, a woman, points to a girl and says, "She is the daughter of my father's only son." How is the girl related to Meera?
+
+**Answers:** (1) B and C are siblings, so D is also the father of B. A is the mother of B, so D is A's **husband**. (2) Meera's father's only son is her brother, since she is a woman. His daughter is Meera's **niece**.
+
+If a question stays unclear after two attempts, mark it and move on. For more sets use the [blood relations lesson](/reasoning/blood-relations/) and note each wrong answer in your [error notebook](/study-guides/error-notebook-for-exam-preparation/).` },
+    ],
+    checklist: ['Draw the tree, never solve from the sentence alone.', 'Mark gender as unknown until the sentence says it.', 'Convert phrases like "only daughter of my mother" into a plain relation first.', 'Keep each generation on one row.', 'Re-read the question to see who the answer is about.'],
+    related: ['error-notebook-for-exam-preparation', 'negative-marking-when-to-guess'],
+  },
+  {
+    slug: 'direction-sense-right-angle-method',
+    title: 'Direction sense: turns, net displacement and the 3-4-5 shortcut',
+    description: 'Track facing direction after turns, find net displacement and distance from the start, and use common right-angled triples to avoid square roots.',
+    audience: 'Reasoning learners for SSC, railway and banking exams', published: '2026-12-04',
+    intro: 'Direction questions have two parts: which way someone faces after each turn, and how far they end up from the start. Handle them separately and both stay simple.',
+    sections: [
+      { id: 'turns', title: 'Track the facing direction with a compass', body: `Draw a small compass with North at the top. A **right turn** moves clockwise: North, East, South, West, then North again. A **left turn** moves anticlockwise: North, West, South, East.
+
+Example: a person faces east and turns left, left, then right. East becomes North, then West, then North. The final facing direction is **North**.
+
+Turn from the direction the person faces now, not from North. A left turn from facing south leads to East, not West.` },
+      { id: 'net', title: 'Add opposite moves, then use Pythagoras', body: `Collapse the journey into two numbers: net movement along north-south and net movement along east-west. Subtract opposite moves from each other.
+
+Example: 14 km north, 9 km east, 6 km south, 3 km west. North-south is 14 minus 6, which is 8 km north. East-west is 9 minus 3, which is 6 km east. The person is 8 km north and 6 km east of the start.
+
+The straight-line distance is the hypotenuse: $\\sqrt{8^2 + 6^2} = \\sqrt{100} = 10$ km. The person is in the **north-east** of the starting point.` },
+      { id: 'triples', title: 'Know the common right-angled triples', body: `Four triples cover most questions: **3-4-5**, **5-12-13**, **8-15-17** and **7-24-25**. Any multiple works too, such as 6-8-10 or 15-20-25.
+
+- 8 km north and 6 km east: this is 3-4-5 doubled, so the distance is 10 km.
+- 5 km west then 12 km south: this is 5-12-13, so the distance is 13 km.
+- 15 km east then 20 km north: this is 3-4-5 times 5, so the distance is 25 km.
+
+If your two numbers do not match a triple, compute the square root as usual. The triple is a shortcut, not a rule.` },
+      { id: 'practice', title: 'Run a check before moving on', body: `**Try these:**
+1. A person goes 24 km south and then 7 km west. How far is the person from the start?
+2. A person goes 11 km east, 24 km north and 4 km west. How far from the start, and in which direction?
+
+**Answers:** (1) 7-24-25, so **25 km**. (2) East-west is 11 minus 4, which is 7 km east. North is 24 km. This is 7-24-25, so the distance is **25 km**, to the **north-east**.
+
+Shadow questions use one more fact: in the morning the sun is in the east, so a shadow falls to the west. In the evening it falls to the east. Practise more in the [direction and distance lesson](/reasoning/direction-distance/).` },
+    ],
+    checklist: ['Redraw the compass after every turn.', 'Turn from the current facing, not from North.', 'Subtract opposite moves before using Pythagoras.', 'Check for 3-4-5, 5-12-13, 8-15-17 and 7-24-25.', 'State the final direction relative to the starting point.'],
+    related: ['blood-relations-family-tree-method', 'error-notebook-for-exam-preparation'],
+  },
+  {
+    slug: 'subject-verb-agreement-error-spotting',
+    title: 'Error spotting: subject-verb agreement rules that decide most questions',
+    description: 'Learn the eight subject-verb agreement rules that appear most in error-spotting questions, each with a correct example and a practice set.',
+    audience: 'English learners for SSC, railway and banking exams', published: '2026-12-04',
+    intro: 'In many error-spotting questions the error is a verb that does not match its subject. Find the real subject first, check it against a small set of rules, and the error becomes easy to see.',
+    sections: [
+      { id: 'find', title: 'Find the real subject', body: `The subject is the noun that does the action. It is not always the noun next to the verb. Cross out any phrase that starts with *of*, *with*, *along with* or *as well as*, then check the verb against what remains.
+
+- "The box of chocolates **is** on the table." The subject is *box*.
+- "The teacher, along with the students, **is** coming." The subject is *teacher*.
+
+A wrong version often puts a plural noun near the verb on purpose, such as "The quality of the apples **are** poor". The subject is *quality*, so the verb must be *is*.` },
+      { id: 'rules', title: 'Eight rules to memorise', body: `1. **Each, every, either, neither** take a singular verb: "Each of the students **has** a book." "Neither of the answers **is** correct."
+2. **One of the + plural noun** takes a singular verb: "One of my friends **is** a doctor."
+3. **Two subjects joined by and** take a plural verb: "Ram and Shyam **are** friends." If the two make one idea, the verb is singular: "Bread and butter **is** my breakfast."
+4. **Or, nor, either...or, neither...nor** make the verb agree with the nearer subject: "Neither the teacher nor the students **were** present."
+5. **Collective nouns** such as *committee* or *team* take a singular verb when they act as one: "The committee **has** decided."
+6. **News, mathematics, physics** look plural but take a singular verb: "The news **is** good."
+7. **Many a + singular noun** takes a singular verb: "Many a student **has** failed."
+8. **A number of** takes a plural verb, **the number of** takes a singular verb: "A number of students **have** applied." "The number of students **is** large."` },
+      { id: 'method', title: 'A four-step method for the exam', body: `1. Read the sentence once and underline the verb.
+2. Ask "who or what does this?" to find the subject. Ignore phrases that begin with *of* or *with*.
+3. Decide if the subject is singular or plural, using the rules above.
+4. If the verb disagrees, that part is the error. If every part agrees, check tense and articles before choosing "no error".
+
+Do not choose "no error" only because the sentence sounds fine. Many wrong sentences sound natural in speech.` },
+      { id: 'practice', title: 'Run a check before moving on', body: `**Find the error:**
+1. The quality of the apples are poor.
+2. Neither of the two candidates were selected.
+3. A number of students has applied.
+4. The news from the villages are alarming.
+
+**Answers:** (1) *are* should be **is**, as the subject is *quality*. (2) *were* should be **was**, as *neither* is singular. (3) *has* should be **have**, as *a number of* takes a plural verb. (4) *are* should be **is**, as *news* is singular.
+
+For timed sets, use the [error spotting lesson](/english/error-spotting/) and the [grammar essentials lesson](/english/grammar-essentials/).` },
+    ],
+    checklist: ['Underline the verb, then find its subject.', 'Cross out phrases beginning with of, with or along with.', 'Treat each, every, either and neither as singular.', 'With or and nor, agree with the nearer subject.', 'Choose "no error" only after checking tense and articles.'],
+    related: ['english-for-competitive-exams-beginners', 'error-notebook-for-exam-preparation'],
+  },
+  {
+    slug: 'fundamental-rights-articles-in-clusters',
+    title: 'Polity: remember fundamental rights and duties as clusters, not a list',
+    description: 'Learn the articles on fundamental rights, directive principles and fundamental duties in groups, with the amendments that changed them.',
+    audience: 'General awareness learners for SSC, railway and banking exams', published: '2026-12-04',
+    intro: 'Polity questions often ask for an article number or the amendment that changed a right. Single numbers are hard to hold, but ranges attached to a theme are easy. Learn the clusters first and the exceptions second.',
+    sections: [
+      { id: 'parts', title: 'Know where the topics sit', body: `The Constitution was adopted on 26 November 1949 and came into force on 26 January 1950. Three parts matter most for exams.
+
+- **Part III**, Articles 12 to 35: Fundamental Rights.
+- **Part IV**, Articles 36 to 51: Directive Principles of State Policy.
+- **Part IV-A**, Article 51A: Fundamental Duties, added by the 42nd Amendment in 1976.
+
+Rights are enforceable in court. Directive Principles guide the state but cannot be enforced in court. This difference is a common one-mark question.` },
+      { id: 'clusters', title: 'Six clusters of fundamental rights', body: `Attach one theme to each range.
+
+| Articles | Theme |
+|---|---|
+| 14 to 18 | Right to equality |
+| 19 to 22 | Right to freedom |
+| 23 and 24 | Right against exploitation |
+| 25 to 28 | Right to freedom of religion |
+| 29 and 30 | Cultural and educational rights |
+| 32 | Right to constitutional remedies |
+
+Inside the freedom cluster, Article 21 is the right to life and personal liberty. Article 32 lets a person go directly to the Supreme Court to enforce a fundamental right.` },
+      { id: 'changes', title: 'Remember the amendments that changed the list', body: `Three changes are asked often.
+
+- **Right to property** was a fundamental right. The 44th Amendment in 1978 removed it from Part III. It is now a legal right under **Article 300A**.
+- **Article 21A**, the right to education for children aged 6 to 14, was added by the 86th Amendment in 2002.
+- **Fundamental duties** started with 10 duties in 1976. The 86th Amendment in 2002 added an 11th, the duty of parents to provide opportunities for education to their children aged 6 to 14.
+
+When a question asks "which amendment", link the theme to the number: property is 44th, education is 86th, duties is 42nd.` },
+      { id: 'practice', title: 'Run a check before moving on', body: `**Try these:**
+1. Under which Part of the Constitution are the Fundamental Duties placed?
+2. Which article gives the right to move the Supreme Court directly for enforcing a fundamental right?
+3. Which amendment removed the right to property from the list of fundamental rights?
+
+**Answers:** (1) **Part IV-A**, Article 51A. (2) **Article 32**. (3) The **44th Amendment**, 1978.
+
+Revise the cluster table once a week using [spaced revision](/study-guides/revision-without-forgetting/). For more questions, use the [polity lessons](/ga/polity/).` },
+    ],
+    checklist: ['Learn the six article ranges with one theme each.', 'Separate enforceable rights from non-enforceable principles.', 'Attach each amendment number to one theme.', 'Know that property is now Article 300A.', 'Revise the table weekly, not the night before.'],
+    related: ['revision-without-forgetting', 'current-affairs-revision-method'],
+  },
 ];
 
 export const getStudyGuide = (slug: string) => STUDY_GUIDES.find((guide) => guide.slug === slug);

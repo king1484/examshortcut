@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ section: 
   return {
     title: { absolute: cap(`${t.title} — all ${n} formulas (printable)`, 60) },
     description: cap(`Every ${t.title} formula for competitive exams on one printable page, grouped by subtopic with usage notes.`, 160),
-    robots: n === 0 ? { index: false, follow: true } : undefined,
+    robots: { index: false, follow: true },
   };
 }
 
