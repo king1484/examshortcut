@@ -431,7 +431,7 @@ export const RANK_CFG: Record<string, RankCfg> = {
   'ssc-mts': {
     stageId: 's2', stageLabel: 'Session 2', maxMarks: 150, cutStage: 'none',
     applicants: 3620000, applicantsVerified: false, appearedPct: 22.2, appearedVerified: false,
-    vacancies: 7948, ratio: 1, ratioVerified: false,
+    vacancies: 8583, ratio: 1, ratioVerified: false,
     ratioNote: 'Reported figures for MTS 2025: about 36.2 lakh applications and about 8.05 lakh appeared. Selection is state-wise and category-wise, so one all-India rank is only a rough stand-in. The ratio of 1 means the anchor is the last selected candidate.',
     caveat: 'There is no published all-India Session 2 cut-off on file, so enter the score you expect the last selected candidate to have.',
   },
@@ -452,7 +452,7 @@ export const RANK_CFG: Record<string, RankCfg> = {
   'rrb-ntpc': {
     stageId: 'cbt1', stageLabel: 'CBT 1', maxMarks: 100, cutStage: 'cbt1',
     applicants: 12100000, applicantsVerified: false, appearedPct: 55, appearedVerified: false,
-    vacancies: 5165, ratio: 20, ratioVerified: true,
+    vacancies: 5236, ratio: 20, ratioVerified: true,
     ratioNote: 'Candidates are shortlisted for CBT 2 at 20 times the vacancies of each category. The attendance figure is an assumption.',
     caveat: 'Cut-offs are zone-wise (RRB-wise), so an all-India rank is a rough guide only. The reference points on file are example zones.',
   },
@@ -473,7 +473,7 @@ export const RANK_CFG: Record<string, RankCfg> = {
   'ibps-clerk': {
     stageId: 'prelims', stageLabel: 'Prelims', maxMarks: 100, cutStage: 'prelims',
     applicants: 1150000, applicantsVerified: false, appearedPct: 60, appearedVerified: false,
-    vacancies: 11663, ratio: 10, ratioVerified: false,
+    vacancies: 14353, ratio: 10, ratioVerified: false,
     ratioNote: 'IBPS does not publish how many were shortlisted for mains in advance. The ratio of 10 and the attendance are assumptions. Edit them.',
     caveat: 'Clerk cut-offs are state-wise and the vacancies are spread across states, so an all-India rank says little about your own state. Pick your state in the reference list.',
   },
@@ -481,15 +481,15 @@ export const RANK_CFG: Record<string, RankCfg> = {
     stageId: 'cbt1', stageLabel: 'CBT 1', maxMarks: 75, cutStage: 'cbt1@75',
     applicants: 2200000, applicantsVerified: false, appearedPct: 100, appearedVerified: false, appearedFixed: 2200000,
     appearedNote: 'About 22 lakh appeared in CBT 1 of the previous cycle (CEN 01/2024), as per press reports. No 2026 figure is on file, so this is a previous-cycle number. Edit it.',
-    vacancies: 11127, ratio: 15, ratioVerified: true,
-    ratioNote: 'Candidates are shortlisted for CBT 2 at 15 times the ALP vacancies (11,127 in CEN 01/2026), per our exam page. The attendance figure is from the previous cycle and is not confirmed.',
+    vacancies: 14627, ratio: 15, ratioVerified: true,
+    ratioNote: 'Candidates are shortlisted for CBT 2 at 15 times the ALP vacancies (14,627 in CEN 01/2026), per our exam page. The attendance figure is from the previous cycle and is not confirmed.',
     caveat: 'Cut-offs are zone-wise (RRB-wise), so an all-India rank is a rough guide only. The reference point on file is one RRB Secunderabad cycle.',
   },
   'rrb-je': {
     stageId: 'cbt1', stageLabel: 'CBT 1', maxMarks: 100, cutStage: 'cbt1',
     applicants: 574402, applicantsVerified: false, appearedPct: 60, appearedVerified: false,
-    vacancies: 4029, ratio: 15, ratioVerified: true,
-    ratioNote: 'Candidates are shortlisted for CBT 2 at 15 times the community-wise vacancies (4,029 in CEN 04/2026), per our exam page, and the board can change this ratio. The applicant count (5,74,402) is from the previous cycle, CEN 05/2025, and the attendance figure is an assumption. Edit both.',
+    vacancies: 4487, ratio: 15, ratioVerified: true,
+    ratioNote: 'Candidates are shortlisted for CBT 2 at 15 times the community-wise vacancies (4,487 in CEN 04/2026), per our exam page, and the board can change this ratio. The applicant count (5,74,402) is from the previous cycle, CEN 05/2025, and the attendance figure is an assumption. Edit both.',
     caveat: 'Cut-offs are zone-wise and post-category-wise, and a JE shortlist is made per post category, so an all-India rank is a rough guide only. The reference points on file are RRB Chandigarh figures.',
   },
   'up-police': {
@@ -497,8 +497,8 @@ export const RANK_CFG: Record<string, RankCfg> = {
     applicants: 2886000, applicantsVerified: false, appearedPct: 76, appearedVerified: false, appearedFixed: 2190000,
     appearedNote: 'About 21.9 lakh appeared for the June 2026 written exam, as per dated news reports. The board\'s own figure may differ. Edit it.',
     vacancies: 32679, ratio: 2.3, ratioVerified: false, shortlistFixed: 76184,
-    ratioNote: 'About 28.86 lakh applied, about 21.9 lakh appeared and about 76,184 were shortlisted for document verification and the physical tests, all from dated news reports and not from a board notice. The shortlist is made category-wise and gender-wise, so one overall rank is a rough stand-in.',
-    caveat: 'The cut-offs on file are normalised marks and differ by category and gender. Pick the list that matches you in the reference list. The 2025 cycle ran far higher than the 2023 cycle.',
+    ratioNote: 'For Advertisement 07/2025, about 28.86 lakh applied, about 21.9 lakh appeared and about 76,184 were shortlisted for document verification and the physical tests, all from dated news reports and not from a board notice. The shortlist is made category-wise and gender-wise, so one overall rank is a rough stand-in.',
+    caveat: 'The cut-offs on file are normalised marks and differ by category and gender. These calculator defaults describe Advertisement 07/2025. For Advertisement 18/2026, use the current candidate counts and your applicable cutoff once published.',
   },
 };
 

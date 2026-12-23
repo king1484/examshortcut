@@ -131,7 +131,7 @@ export const EXAMS: ExamInfo[] = [
   { id: 'up-police', name: 'UP Police Constable', short: 'UP Police', category: 'Police', status: 'live',
     sections: ['ga', 'english', 'quant', 'reasoning'],
     blurb: 'Constables in Uttar Pradesh Police — written exam, PET/PST, UP-specific GK.',
-    basics: { conductingBody: 'Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)', eligibility: 'Intermediate (12th pass) + PET/PST standards', stages: 'Written exam (offline OMR) → PET/PST → document verification + medical', applicants: '≈28.86 lakh applied (June 2026 exam, 32,679 vacancies)' } },
+    basics: { conductingBody: 'Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)', eligibility: 'Intermediate (12th pass) + PET/PST standards', stages: 'Written exam (offline OMR) → PET/PST → document verification + medical', applicants: '2,954 vacancies (Advertisement 18/2026); applicant count to follow' } },
 ];
 
 export const EXAM_CATEGORIES: ExamCategory[] = ['SSC', 'Railways', 'MBA', 'Banking', 'Police'];

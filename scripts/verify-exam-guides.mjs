@@ -14,9 +14,10 @@ const search = JSON.parse(fs.readFileSync('out/search-index.json', 'utf8'));
 const documents = Array.isArray(search) ? search : search.docs;
 for (const route of routes) {
   const html = fs.readFileSync(path.join('out', route, 'index.html'), 'utf8');
-  assert(sitemap.includes(`<loc>https://examshortcut.in${route}</loc>`), `Not in sitemap: ${route}`);
+  const isTemplatedGuideIndex = /^\/exams\/[^/]+\/guides\/$/.test(route) && route !== '/exams/ssc-cgl/guides/';
+  assert.equal(sitemap.includes(`<loc>https://examshortcut.in${route}</loc>`), !isTemplatedGuideIndex, `Unexpected sitemap inclusion: ${route}`);
   assert(html.includes(`rel="canonical" href="https://examshortcut.in${route}"`), `Canonical mismatch: ${route}`);
-  assert(!/<meta[^>]+name="robots"[^>]+noindex/.test(html), `Unexpected noindex: ${route}`);
+  assert.equal(/<meta[^>]+name="robots"[^>]+noindex/.test(html), isTemplatedGuideIndex, `Unexpected robots directive: ${route}`);
   assert(documents.some(doc => doc.url === route), `Not searchable: ${route}`);
 }
 for (const item of fresh) {

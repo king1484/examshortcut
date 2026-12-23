@@ -9,6 +9,11 @@ const items = JSON.parse(fs.readFileSync('content/exam-updates.json', 'utf8'));
 test('official links reject spoofed hosts, credentials and unsafe protocols', () => {
   const gdKey = 'https://sscexams.cbexams.com/Gd2026sdsFinalkeysLandingpage/loginnew.aspx';
   const catRelease = 'https://g03.tcsion.com//per/g03/pub/726/EForms/image/ImageDocUpload/71161/7/9901914301.pdf';
+  const catResult = 'https://cdn.digialm.com/per/g06/pub/32842/EForms/image/CAT2026/Media_Release_Result_Published_23-12-2026.pdf';
+  const catFinalKey = 'https://cdn.digialm.com/per/g06/pub/32842/EForms/image/CAT2026/Media_Release_Final_Answer_Key_17-12-2026.pdf';
+  assert(isOfficialUpdateUrl(catResult));
+  assert(isOfficialUpdateUrl(catFinalKey));
+  for (const url of [catResult + '?redirect=elsewhere', catFinalKey + '#unverified', catResult.replace('Result_Published_23-12-2026', 'Unverified'), catResult.replace('cdn.digialm.com', 'cdn.digialm.com.evil.example')]) assert(!isOfficialUpdateUrl(url), url);
   assert(isOfficialUpdateUrl(gdKey));
   assert(isOfficialUpdateUrl(catRelease));
   for (const file of ['1175320', '401158884']) {

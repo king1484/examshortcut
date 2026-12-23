@@ -35,6 +35,10 @@ export function isOfficialUpdateUrl(value: string): boolean {
           '/per/g03/pub/726/EForms/image/ImageDocUpload/71161/8/1175320.pdf',
           '/per/g03/pub/726/EForms/image/ImageDocUpload/71161/8/401158884.pdf',
         ].includes(u.pathname.replace(/^\/+/, '/')) && !u.search && !u.hash) ||
+        (host === 'cdn.digialm.com' && [
+          '/per/g06/pub/32842/EForms/image/CAT2026/Media_Release_Result_Published_23-12-2026.pdf',
+          '/per/g06/pub/32842/EForms/image/CAT2026/Media_Release_Final_Answer_Key_17-12-2026.pdf',
+        ].includes(u.pathname) && !u.search && !u.hash) ||
         (host === 'ibpsreg.ibps.in' && (u.pathname === '/csaxvijul26/' || u.pathname === '/sbijasrdjl26/oecla_oct26/login.php')) ||
         (host === 'rrb.digialm.com' && u.pathname.replace(/^\/+/, '/').startsWith('/EForms/configuredHtml/')));
   } catch { return false; }
